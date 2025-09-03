@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Cattca.js Demo</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    #output, #log { border: 1px solid #ccc; padding: 10px; margin-top: 10px; min-height: 100px; white-space: pre-wrap; }
+    button { margin: 5px; padding: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Cattca.js Interpreter Demo</h1>
+  <textarea id="source" rows="12" cols="60"></textarea><br>
+  <button id="run">运行</button>
+
+  <h3>输出：</h3>
+  <div id="output"></div>
+
+  <h3>日志：</h3>
+  <div id="log"></div>
+
+  <script type="module">
+    import { CattcaInterpreter } from './cattca.js';
+
+    const outputDiv = document.querySelector('#output');
+    const logDiv = document.querySelector('#log');
+    const source = document.querySelector('#source');
+    const runBtn = document.querySelector('#run');
+
+    const interpreter = new CattcaInterpreter(
+      (txt) => outputDiv.innerText += txt + "\n",
+      (txt) => logDiv.innerText += txt + "\n",
+      async (promptText) => window.prompt(promptText),
+      async (options) => window.prompt("请选择: " + options.join(", "))
+    );
+
+    source.value = `
+你叫莱莉菥。
+现在是早上六点，你醒了。
+</let cntsleep = 0; label 1;
+input case:
+'继续睡觉' -> goto 2:
+'起床' -> goto 3;/>
+</label 2; set cntsleep = cntsleep + 1;
+if cntsleep > 3 -> goto 4 />
+你睡不着。
+</goto 1;/>
+</label 3/>
+结局一：起床
+你成功起床了。
+</exit/>
+</label 4/>
+结局二：睡觉
+你又睡着了。
+</exit/>
+`;
+
+    runBtn.onclick = async () => {
+      outputDiv.innerText = "";
+      logDiv.innerText = "";
+      interpreter.load(source.value);
+      await interpreter.run();
+    };
+  </script>
+</body>
+</html>
+

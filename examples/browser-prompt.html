@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cattca.js Demo - prompt 版</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.4rem; }
+    textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 0.9rem; }
+    button { margin: 0.5rem 0; padding: 0.6rem 1.2rem; cursor: pointer; }
+    #output, #log { border: 1px solid #d0d0d0; border-radius: 8px; padding: 0.75rem; margin-top: 0.5rem; min-height: 80px; white-space: pre-wrap; }
+    #log { color: #666; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1>Cattca.js 解释器 Demo（prompt 输入）</h1>
+  <p>需要静态服务器：<code>npx serve .</code>，然后打开 <code>/examples/browser-prompt.html</code>。</p>
+
+  <textarea id="source" rows="12"></textarea><br>
+  <button id="run">运行</button>
+
+  <h3>输出</h3>
+  <div id="output"></div>
+
+  <h3>日志</h3>
+  <div id="log"></div>
+
+  <script type="module">
+    import { CattcaInterpreter } from '../src/index.js';
+
+    const outputDiv = document.querySelector('#output');
+    const logDiv = document.querySelector('#log');
+    const source = document.querySelector('#source');
+
+    const interpreter = new CattcaInterpreter({
+      output: (value) => { outputDiv.textContent += String(value) + '\n'; },
+      log: (value) => { logDiv.textContent += String(value) + '\n'; },
+      input: async (name) => window.prompt(name),
+      choice: async (options) => {
+        const answer = window.prompt('请选择：\n' + options.map((o, i) => `${i + 1}. ${o}`).join('\n'));
+        return options[Number(answer) - 1];
+      },
+    });
+
+    source.value = `你叫莱莉菥。
+现在是早上六点，你醒了。
+</let 睡觉次数 = 0; label 故事开始;/>
+你要怎么做？
+</input case:
+  '继续睡觉' -> goto 睡觉:
+  '起床' -> goto 起床;
+/>
+</label 睡觉; set 睡觉次数 = 睡觉次数 + 1;
+if 睡觉次数 > 3 -> goto 睡过头/>
+你睡不着，翻了个身。
+</goto 故事开始;/>
+</label 起床/>
+结局一：你起床了。
+</exit/>
+</label 睡过头/>
+结局二：你睡过头了。
+</exit/>`;
+
+    document.querySelector('#run').onclick = async () => {
+      outputDiv.textContent = '';
+      logDiv.textContent = '';
+      interpreter.load(source.value);
+      await interpreter.run();
+    };
+  </script>
+</body>
+</html>

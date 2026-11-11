@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cattca.js Demo - 选项按钮版</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f5f5f5; }
+    #game { max-width: 600px; margin: 2rem auto; background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 16px rgb(0 0 0 / 10%); }
+    #output { min-height: 160px; margin-bottom: 1rem; white-space: pre-wrap; line-height: 1.7; }
+    #choices { display: flex; flex-direction: column; gap: 0.6rem; }
+    #choices button { padding: 0.75rem; font-size: 1rem; border: none; border-radius: 8px; background: #007bff; color: #fff; cursor: pointer; }
+    #choices button:hover { background: #0056b3; }
+    #log { margin-top: 1rem; padding: 0.75rem; background: #eee; border-radius: 6px; font-size: 0.85rem; color: #555; }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <h2>Cattca.js 互动小说 Demo</h2>
+    <p>需要静态服务器：<code>npx serve .</code>，然后打开 <code>/examples/browser-buttons.html</code>。</p>
+    <div id="output"></div>
+    <div id="choices"></div>
+    <div id="log"></div>
+  </div>
+
+  <script type="module">
+    import { CattcaInterpreter } from '../src/index.js';
+
+    const outputDiv = document.querySelector('#output');
+    const logDiv = document.querySelector('#log');
+    const choicesDiv = document.querySelector('#choices');
+
+    function getChoice(options) {
+      return new Promise((resolve) => {
+        choicesDiv.innerHTML = '';
+        options.forEach((option) => {
+          const button = document.createElement('button');
+          button.textContent = option;
+          button.onclick = () => {
+            choicesDiv.innerHTML = '';
+            resolve(option);
+          };
+          choicesDiv.appendChild(button);
+        });
+      });
+    }
+
+    const interpreter = new CattcaInterpreter({
+      output: (value) => { outputDiv.textContent += String(value); },
+      log: (value) => { logDiv.textContent += String(value) + '\n'; },
+      input: async (name) => window.prompt(name),
+      choice: getChoice,
+    });
+
+    const story = `你叫莱莉菥。
+现在是早上六点，你醒了。
+你躺在床上。
+你要怎么做？
+</let 睡觉次数 = 0;
+label 故事开始;
+input case:
+  '继续睡觉' -> goto 睡觉:
+  '起床' -> goto 起床;
+/>
+</label 睡觉; set 睡觉次数 = 睡觉次数 + 1;
+if 睡觉次数 > 3 -> goto 睡过头/>
+你睡不着，翻了个身。
+</goto 故事开始;/>
+</label 起床/>
+结局一：你起床了。
+</exit/>
+</label 睡过头/>
+结局二：你睡过头了。
+</exit/>`;
+
+    interpreter.load(story);
+    await interpreter.run();
+  </script>
+</body>
+</html>

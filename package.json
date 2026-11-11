@@ -1,0 +1,71 @@
+{
+  "name": "cattca",
+  "version": "0.1.0",
+  "description": "Cattca 互动小说 / 文字互动游戏语言的 JavaScript 解释器，可运行在浏览器与 Node.js 中。",
+  "keywords": [
+    "cattca",
+    "interactive-fiction",
+    "text-adventure",
+    "visual-novel",
+    "dsl",
+    "interpreter",
+    "game-engine",
+    "browser"
+  ],
+  "license": "MIT",
+  "author": "Raricy <raricycms@gmail.com>",
+  "homepage": "https://github.com/raricycms/cattcajs#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/raricycms/cattcajs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/raricycms/cattcajs/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.mjs",
+  "jsdelivr": "./dist/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "cattca": "./bin/cattca.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "docs",
+    "examples",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "demo": "node examples/node.mjs",
+    "verify": "npm run build && npm run typecheck && npm test && npm pack --dry-run",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "rollup": "^4.68.2",
+    "typescript": "^7.0.2"
+  }
+}

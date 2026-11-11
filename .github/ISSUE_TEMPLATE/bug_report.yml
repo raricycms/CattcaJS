@@ -1,0 +1,46 @@
+name: Bug 报告
+description: 报告一个可以复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量提供**最小可复现示例**（一段 Cattca 脚本或几行 JS）。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 实际行为与你的预期
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤 / 最小示例
+      description: Cattca 脚本、JS 调用代码或 CLI 命令
+      render: javascript
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: cattca 版本
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 运行环境
+      multiple: true
+      options:
+        - Node.js
+        - 浏览器
+        - CLI
+        - 其他（请补充）
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 报错信息
+      description: 有 `log` 输出或堆栈请贴在这里
+      render: shell

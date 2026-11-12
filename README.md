@@ -41,7 +41,9 @@ if 睡觉次数 > 3 -> goto 睡过头/>
 - **回调式 API**：输出、日志、文本输入、选项选择全部可自定义，方便接入任何 UI
 - **可定制定界符**：默认 `</ ... />`，也可以换成 `{{ ... }}`
 - **自带 CLI**：`npx cattca story.cattca` 直接在终端跑剧本
-- **63 个单元测试** 覆盖解析、求值、控制流、输入、CLI 与包元数据
+- **完整本地 Demo**：`npm run demo:web` 一条命令打开 [Cattca Playground](demo/README.md)
+  （示例库 / 8 章引导教程 / 可视化剧本工坊），零依赖、零构建
+- **单元测试** 覆盖解析、求值、控制流、输入、CLI、Demo 与包元数据
 
 ## 安装
 
@@ -140,6 +142,29 @@ npx cattca examples/stories/sleep.cattca
 cat story.cattca | npx cattca -
 ```
 
+## 本地 Demo（Cattca Playground）
+
+仓库自带一个可以直接在浏览器里玩的完整 Demo：**读故事、学语法、写剧本**。
+纯静态页面，零第三方依赖，改完 `src/` 刷新即可看到效果。
+
+```bash
+npm run demo:web
+# 自动打开 http://127.0.0.1:4173/demo/
+```
+
+| 页面 | 地址 | 说明 |
+| --- | --- | --- |
+| 🏠 首页 | `/demo/` | 项目介绍与迷你试玩 |
+| 📚 示例库 | `/demo/examples.html` | 7 个示例剧本，可搜索 / 筛选 / 预览 |
+| 🧭 引导教程 | `/demo/tutorial.html` | 8 章交互式教程，带可运行片段与习题校验 |
+| 🛠️ 剧本工坊 | `/demo/play.html` | 编辑器 + 播放器 + 变量/日志面板，支持分享与导出 |
+
+Demo 直接 `import '../src/index.js'`，因此**必须从仓库根目录**提供静态服务器
+（`npm run demo:web` 已经内置了一个零依赖的 `node:http` 服务器；用任意静态服务器把仓库根目录作为站点根也可以）。
+浏览器不允许 `file://` 下加载 ES module，所以不能直接双击打开。
+
+完整说明见 **[demo/README.md](demo/README.md)**。
+
 ## 语法速览
 
 | 写法 | 作用 |
@@ -197,10 +222,12 @@ cattca/
 │  └─ index.d.ts      # TypeScript 类型声明
 ├─ bin/cattca.js      # CLI 入口
 ├─ dist/              # 构建产物：index.mjs / index.cjs / index.d.ts
-├─ examples/          # 示例剧本与浏览器 Demo
+├─ demo/              # Cattca Playground：首页 / 示例库 / 引导教程 / 剧本工坊
+├─ examples/          # 最小示例：Node 脚本、浏览器 prompt/按钮示例与 .cattca 剧本
 ├─ test/              # node:test 单元测试 + 类型声明检查
 ├─ docs/              # 语法、API、发布文档
 ├─ scripts/build.mjs  # 构建脚本（rollup）
+├─ scripts/serve.mjs  # 本地静态服务器（零依赖，npm run demo:web）
 └─ tsconfig.json      # 类型声明检查配置
 ```
 
@@ -210,17 +237,15 @@ cattca/
 npm install        # 安装开发依赖（rollup + typescript）
 npm run build      # 生成 dist/（发布与 CJS 必需）
 npm run typecheck  # 校验 TypeScript 类型声明
-npm test           # 运行单元测试（node:test）
-npm run demo       # 运行 Node 示例
+npm test           # 运行单元测试（node:test，含 demo 剧本与教程校验）
+npm run demo       # 运行 Node 终端示例
+npm run demo:web   # 启动 Cattca Playground（自动打开浏览器，零依赖）
 npm run verify     # 构建 + 类型检查 + 测试 + npm pack 内容检查
 ```
 
-浏览器示例需要静态服务器（不能直接 `file://` 打开）：
-
-```bash
-npx serve .            # 任选一个静态服务器
-# 然后访问 http://localhost:3000/examples/browser-buttons.html
-```
+浏览器里的 Demo 用 `npm run demo:web` 打开（见上文「本地 Demo」）。
+`examples/browser-*.html` 保留为「最小接入示例」，同样需要静态服务器；它们的说明见
+[examples/README.md](examples/README.md)。
 
 ## 发布
 

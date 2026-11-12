@@ -241,3 +241,6 @@ import type {
 
 - 浏览器用户请使用 `dist/index.mjs`（已打包、无相对导入），不要直接引用 `src/` 之外的路径。
 - 页面若启用严格 CSP（禁止 `unsafe-eval`），表达式兜底求值会失效，请只使用字面量与变量。
+- 想直接看浏览器里的完整效果（编辑器、打字机、选项按钮、变量面板），
+  在仓库根目录运行 `npm run demo:web` 打开 [Cattca Playground](../demo/README.md)；
+  Demo 中的播放器组件（`demo/assets/player.js`）也可以直接抄进自己的项目。

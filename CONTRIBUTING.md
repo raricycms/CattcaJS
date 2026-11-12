@@ -17,12 +17,13 @@ npm run build     # 生成 dist/（CJS 入口与发布需要；日常改 src/ �
 npm test
 ```
 
-浏览器示例需要静态服务器：
+浏览器 Demo（Cattca Playground）：
 
 ```bash
-npx serve .
-# 打开 http://localhost:3000/examples/browser-buttons.html
+npm run demo:web  # 零依赖静态服务器，自动打开 http://127.0.0.1:4173/demo/
 ```
+
+它直接 import `src/index.js`，改完源码刷新页面即可看到效果；示例剧本与教程校验也包含在 `npm test` 里。
 
 ## 目录约定
 
@@ -30,9 +31,11 @@ npx serve .
 | --- | --- |
 | `src/` | 解释器源码，纯 ESM，无运行时依赖 |
 | `bin/` | CLI 入口，只负责接真实 stdio |
+| `demo/` | Cattca Playground：纯静态 Demo（页面、播放器、示例剧本、教程） |
+| `scripts/` | 构建脚本与本地静态服务器（`npm run demo:web`） |
 | `test/` | `node:test` 测试，按模块拆分 |
 | `docs/` | 语法、API、发布文档 |
-| `examples/` | 可直接运行的示例与剧本 |
+| `examples/` | 最小接入示例与剧本 |
 | `dist/` | 构建产物，**不要手动修改或提交** |
 
 ## 提交前检查

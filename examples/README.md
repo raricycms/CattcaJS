@@ -1,5 +1,9 @@
 # 示例
 
+> 想要更完整的浏览器体验（示例库 / 8 章引导教程 / 可视化剧本工坊）？
+> 见 **[../demo/README.md](../demo/README.md)**，一条命令 `npm run demo:web` 即可打开。
+> 本目录保留的是「最小接入示例」：每个文件只演示一件事，方便直接抄进自己的页面。
+
 | 文件 | 说明 |
 | --- | --- |
 | `stories/sleep.cattca` | 睡觉循环（input case + goto） |

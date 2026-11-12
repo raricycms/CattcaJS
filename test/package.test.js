@@ -58,7 +58,7 @@ test('运行时文件存在', async () => {
 
 test('files 白名单包含运行时目录', async () => {
   const pkg = await readPackage();
-  for (const entry of ['bin', 'dist', 'docs', 'src']) {
+  for (const entry of ['bin', 'demo', 'dist', 'docs', 'src']) {
     assert.ok(pkg.files.includes(entry), `files 应包含 ${entry}`);
   }
 });
@@ -74,6 +74,7 @@ test('脚本包含构建、测试与预打包钩子', async () => {
   assert.ok(pkg.scripts.build);
   assert.ok(pkg.scripts.test);
   assert.ok(pkg.scripts.prepack);
+  assert.match(pkg.scripts['demo:web'], /scripts\/serve\.mjs/);
 });
 
 test('sideEffects 为 false，便于 tree-shaking', async () => {

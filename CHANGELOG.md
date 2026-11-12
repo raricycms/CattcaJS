@@ -2,6 +2,26 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)；版本号变更见 `package.json`。
 
+## [Unreleased]
+
+### 新增
+
+- **Cattca Playground**（`demo/`）：可本地打开的完整浏览器 Demo，含首页、示例库、
+  8 章引导教程、可视化剧本工坊（编辑器 + 播放器 + 变量/日志面板）
+- `npm run demo:web`：零依赖静态服务器（`scripts/serve.mjs`），自动打开 Demo
+- 7 个示例剧本（`demo/stories/*.cattca`），覆盖语法导览、短篇剧情、循环、条件、
+  随机表达式与多个结局
+- 可复用播放器组件（`demo/assets/player.js`）：打字机、选项按钮、内联输入、
+  章节/变量回调、取消/重来、死循环与输出量保护
+- 引导教程的习题校验器（`demo/assets/tutorial-checks.js`）与进度保存
+- `test/demo.test.js`：示例剧本多策略冒烟、教程片段与校验器、静态服务器与页面资源检查
+- 发布包新增 `demo/` 目录
+
+### 变更
+
+- `README.md` 增加「本地 Demo」章节与开发命令；`examples/README.md` 说明与 Demo 的分工
+- `package.json` 的 `files` 白名单加入 `demo`
+
 ## [0.1.0] - 2026-11-11
 
 首个发布版本。

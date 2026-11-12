@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cattca Playground 示例库：7 个可以直接试玩与预览的互动小说示例，支持按难度、标签筛选和关键词搜索。">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>示例库 · Cattca Playground</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script src="./assets/theme-boot.js"></script>
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/player.css">
+  <link rel="stylesheet" href="./assets/examples.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav__inner container">
+      <a class="brand" href="./index.html" aria-label="Cattca Playground 首页">
+        <span class="brand__mark">&lt;/</span>
+        <span class="brand__text">Cattca <em>Playground</em></span>
+      </a>
+      <nav class="site-nav__links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./examples.html">示例</a>
+        <a href="./tutorial.html">教程</a>
+        <a href="./play.html">工坊</a>
+      </nav>
+      <div class="site-nav__actions">
+        <a class="site-nav__gh" href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="library-hero" aria-labelledby="library-title">
+      <div class="container library-hero__inner">
+        <div class="library-hero__text">
+          <span class="eyebrow">示例库</span>
+          <h1 id="library-title">故事都在这里。</h1>
+          <p class="lead">
+            从一分钟的迷你试玩，到有四个结局的科幻短篇。挑一个直接读，或者点「快速预览」先看开头——
+            每个示例都是用真正的 Cattca 脚本在浏览器里跑起来的。
+          </p>
+        </div>
+        <dl class="library-stats">
+          <div>
+            <dt>示例剧本</dt>
+            <dd data-stat-stories>7</dd>
+          </div>
+          <div>
+            <dt>可达结局</dt>
+            <dd data-stat-endings>18</dd>
+          </div>
+          <div>
+            <dt>第三方依赖</dt>
+            <dd>0</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. 筛选 + 卡片网格 -->
+    <section class="section section--tight catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <h2 class="sr-only" id="catalog-title">筛选与浏览示例</h2>
+
+        <div class="filter-bar">
+          <div class="filter-bar__top">
+            <div class="filter-search">
+              <label class="sr-only" for="story-search">搜索故事</label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input class="input" id="story-search" type="search" placeholder="搜索标题、简介或标签…" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="filter-bar__count">
+              <span data-result-count>7 / 7 个故事</span>
+              <button class="btn btn--ghost btn--sm" id="reset-filters" type="button" hidden>清除筛选</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-row__label" id="level-label">难度</span>
+            <div class="chip-group" id="level-filters" role="group" aria-labelledby="level-label"></div>
+          </div>
+          <div class="filter-row">
+            <span class="filter-row__label" id="tag-label">标签</span>
+            <div class="chip-group" id="tag-filters" role="group" aria-labelledby="tag-label"></div>
+          </div>
+        </div>
+
+        <div class="story-grid" id="story-grid">
+          <!-- JS 从 CATALOG 渲染 -->
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-state__emoji" aria-hidden="true">🔍</p>
+          <h2>没有找到匹配的故事</h2>
+          <p>换个关键词，或者把难度和标签放宽一点试试。</p>
+          <button class="btn btn--primary btn--sm" id="empty-reset" type="button">清除筛选</button>
+        </div>
+
+        <noscript><p class="noscript-note">示例库需要一个支持 JavaScript 的浏览器来渲染卡片与播放器。</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <!-- 预览弹窗：原生 dialog，ESC / 点关闭 / 点背景都能关 -->
+  <dialog class="modal preview" id="preview-modal" aria-labelledby="preview-title">
+    <div class="modal__head">
+      <div class="preview__head-text">
+        <h2 class="modal__title" id="preview-title">预览</h2>
+        <p class="preview__meta muted" id="preview-meta"></p>
+      </div>
+      <button class="btn btn--icon" id="preview-close" type="button" aria-label="关闭预览">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p class="preview__desc" id="preview-desc"></p>
+      <div class="chip-row preview__chips" id="preview-chips"></div>
+      <div class="preview__controls">
+        <button class="btn btn--soft btn--sm" id="preview-play" type="button" disabled>▶ 开始阅读</button>
+        <span class="preview__chapter faint" id="preview-chapter"></span>
+      </div>
+      <p class="preview__status muted" id="preview-status" hidden></p>
+      <div class="preview__player" id="preview-player" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <a class="btn btn--ghost btn--sm" href="./play.html" id="preview-open-play">在工坊里打开 →</a>
+      <button class="btn btn--soft btn--sm" id="preview-close-foot" type="button">关闭</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--small" href="./index.html">
+          <span class="brand__mark">&lt;/</span>
+          <span class="brand__text">Cattca <em>Playground</em></span>
+        </a>
+        <p>一个用命令块让文字活起来的互动小说语言。整个 Playground 都是纯静态页面，所有故事在浏览器里运行。</p>
+      </div>
+      <nav class="site-footer__cols" aria-label="页脚导航">
+        <div class="site-footer__col"><h4>Playground</h4><ul><li><a href="./index.html">首页</a></li><li><a href="./examples.html">示例库</a></li><li><a href="./tutorial.html">引导教程</a></li><li><a href="./play.html">剧本工坊</a></li></ul></div>
+        <div class="site-footer__col"><h4>文档</h4><ul><li><a href="../docs/syntax.md">语法参考</a></li><li><a href="../docs/api.md">API 参考</a></li><li><a href="../examples/README.md">最小示例</a></li></ul></div>
+        <div class="site-footer__col"><h4>项目</h4><ul><li><a href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="../README.md">README</a></li><li><a href="../LICENSE">MIT License</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="container site-footer__base">
+      <span>© <span data-year>2026</span> Cattca · MIT License</span>
+      <span>由 <a href="../README.md">cattca v0.1.0</a> 驱动 · 纯静态，无第三方依赖</span>
+    </div>
+  </footer>
+  <script type="module" src="./assets/examples.js"></script>
+</body>
+</html>

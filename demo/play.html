@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cattca 剧本工坊：在浏览器里编写、运行、观察和分享互动小说。左侧编辑器带行号、语法高亮与执行行定位，右侧播放器实时展示变量、日志和运行进度。">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>剧本工坊 · Cattca Playground</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script src="./assets/theme-boot.js"></script>
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/player.css">
+  <link rel="stylesheet" href="./assets/play.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav__inner container">
+      <a class="brand" href="./index.html" aria-label="Cattca Playground 首页">
+        <span class="brand__mark">&lt;/</span>
+        <span class="brand__text">Cattca <em>Playground</em></span>
+      </a>
+      <nav class="site-nav__links" aria-label="主导航">
+        <a href="./index.html">首页</a><a href="./examples.html">示例</a><a href="./tutorial.html">教程</a><a href="./play.html">工坊</a>
+      </nav>
+      <div class="site-nav__actions">
+        <a class="site-nav__gh" href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="play-main">
+    <div class="play-shell" id="play-shell" data-view="editor">
+      <div class="play-topbar">
+        <div class="play-topbar__title">
+          <h1>剧本工坊</h1>
+          <p class="play-topbar__sub" id="play-subtitle">左边写，右边读。改完点运行，变量和日志都在手边。</p>
+        </div>
+        <div class="play-views" role="group" aria-label="切换编辑与阅读">
+          <button class="play-views__btn" type="button" id="view-tab-editor" aria-controls="editor-panel" aria-pressed="true" data-view-btn="editor">编辑</button>
+          <button class="play-views__btn" type="button" id="view-tab-reader" aria-controls="reader-panel" aria-pressed="false" data-view-btn="reader">阅读</button>
+        </div>
+      </div>
+
+      <div class="play-grid">
+        <section class="play-panel play-panel--editor" id="editor-panel" aria-label="剧本编辑器">
+          <header class="play-panel__head">
+            <label class="play-story">
+              <span class="sr-only">选择剧本</span>
+              <select class="select play-story__select" id="story-select" title="选择示例剧本或你的草稿"></select>
+            </label>
+            <div class="play-actions">
+              <button class="btn btn--icon" id="btn-import" type="button" title="导入 .cattca / .txt 文件" aria-label="导入剧本文件">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </button>
+              <button class="btn btn--icon" id="btn-download" type="button" title="下载当前剧本（.cattca）" aria-label="下载当前剧本">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 21h16"/></svg>
+              </button>
+              <button class="btn btn--icon" id="btn-share" type="button" title="生成分享链接并复制" aria-label="分享当前剧本">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07l-1.06 1.06"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07l1.06-1.06"/></svg>
+              </button>
+              <button class="btn btn--icon" id="btn-new" type="button" title="新建剧本（清空编辑器）" aria-label="新建剧本">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </header>
+          <div class="editor" id="editor">
+            <div class="editor__gutter" id="editor-gutter" aria-hidden="true"></div>
+            <div class="editor__plane">
+              <pre class="editor__highlight" id="editor-highlight" aria-hidden="true"></pre>
+              <textarea class="editor__input" id="editor-source" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Cattca 剧本源码"></textarea>
+            </div>
+          </div>
+          <footer class="editor-foot">
+            <span class="editor-foot__item" id="editor-position">第 1 行 · 0 字符</span>
+            <span class="editor-foot__item" id="editor-pointer">执行行 0 / 0</span>
+            <span class="editor-foot__lock" id="editor-lock" hidden>运行中不可编辑</span>
+          </footer>
+        </section>
+
+        <section class="play-panel play-panel--reader" id="reader-panel" aria-label="剧本阅读器">
+          <header class="play-panel__head play-toolbar">
+            <div class="play-toolbar__title">
+              <h2 id="reader-title">我的剧本</h2>
+              <span class="chip chip--accent" id="reader-chapter" hidden></span>
+            </div>
+            <div class="play-toolbar__actions">
+              <button class="btn btn--primary btn--sm" id="btn-run" type="button" title="运行（Ctrl / ⌘ + Enter）">▶ 运行</button>
+              <button class="btn btn--ghost btn--sm" id="btn-restart" type="button" title="从最新源码重新开始">↻ 重来</button>
+              <label class="play-toolbar__select">
+                <span>速度</span>
+                <select class="select select--sm" id="speed-select">
+                  <option value="slow">慢</option>
+                  <option value="normal" selected>正常</option>
+                  <option value="fast">快</option>
+                  <option value="instant">立即</option>
+                </select>
+              </label>
+              <label class="switch play-toolbar__switch">
+                <input type="checkbox" id="typewriter-toggle" checked>
+                <span class="switch__track" aria-hidden="true"></span>
+                <span class="switch__label">打字机</span>
+              </label>
+              <button class="btn btn--icon" id="btn-settings" type="button" title="设置" aria-label="打开设置">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h6M14 7h6M4 12h10M18 12h2M4 17h4M12 17h8"/><circle cx="12" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+              </button>
+            </div>
+          </header>
+          <div class="play-reader">
+            <div class="play-reader__mount" id="player-mount"></div>
+            <div class="inspector">
+              <div class="tabs inspector__tabs" role="tablist" aria-label="检查器">
+                <button type="button" role="tab" id="tab-vars" aria-controls="panel-vars" aria-selected="true" data-tab="vars">变量</button>
+                <button type="button" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" tabindex="-1" data-tab="logs">日志<span class="inspector__badge" id="log-badge" hidden>0</span></button>
+                <button type="button" role="tab" id="tab-help" aria-controls="panel-help" aria-selected="false" tabindex="-1" data-tab="help">帮助</button>
+                <button type="button" role="tab" id="tab-embed" aria-controls="panel-embed" aria-selected="false" tabindex="-1" data-tab="embed">嵌入</button>
+              </div>
+              <div class="inspector__body" id="inspector-body">
+                <section class="inspector__panel" role="tabpanel" id="panel-vars" aria-labelledby="tab-vars" tabindex="0">
+                  <div class="vars" id="vars-list">
+                    <p class="inspector__empty">运行后这里会显示变量。</p>
+                  </div>
+                </section>
+                <section class="inspector__panel" role="tabpanel" id="panel-logs" aria-labelledby="tab-logs" tabindex="0" hidden>
+                  <div class="logs-head">
+                    <span id="logs-count">0 条记录</span>
+                    <button class="btn btn--ghost btn--sm" id="btn-clear-logs" type="button" title="清空日志面板">清空</button>
+                  </div>
+                  <div class="logs" id="logs-list" aria-live="polite"></div>
+                  <p class="inspector__empty" id="logs-empty">还没有日志。运行剧本后，log 输出、选择和输入记录会出现在这里。</p>
+                </section>
+                <section class="inspector__panel" role="tabpanel" id="panel-help" aria-labelledby="tab-help" tabindex="0" hidden>
+                  <div class="help">
+                    <h3 class="help__title">命令速查</h3>
+                    <div class="help__table-wrap">
+                      <table class="help-table">
+                        <thead>
+                          <tr><th>命令</th><th>写法</th><th>作用</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><td><code>let</code></td><td><code>&lt;/let 名称 = 表达式;/&gt;</code></td><td>声明变量</td></tr>
+                          <tr><td><code>set</code></td><td><code>&lt;/set 名称 = 表达式;/&gt;</code></td><td>给已声明的变量赋值</td></tr>
+                          <tr><td><code>apply</code></td><td><code>&lt;/apply 表达式;/&gt;</code></td><td>把值输出到正文</td></tr>
+                          <tr><td><code>log</code></td><td><code>&lt;/log 表达式;/&gt;</code></td><td>把值写进日志面板</td></tr>
+                          <tr><td><code>label</code></td><td><code>&lt;/label 名称;/&gt;</code></td><td>标记一个可跳转的位置</td></tr>
+                          <tr><td><code>goto</code></td><td><code>&lt;/goto 名称;/&gt;</code></td><td>跳到标签之后继续执行</td></tr>
+                          <tr><td><code>if</code></td><td><code>&lt;/if 条件 -&gt; 命令;/&gt;</code></td><td>条件为真才执行箭头后的命令</td></tr>
+                          <tr><td><code>input text</code></td><td><code>&lt;/let 名字; input text 名字;/&gt;</code></td><td>读取用户输入的一行文本</td></tr>
+                          <tr><td><code>input case</code></td><td><code>&lt;/input case 变量: '选项' -&gt; goto 标签;/&gt;</code></td><td>渲染选项按钮并等待选择</td></tr>
+                          <tr><td><code>exit</code></td><td><code>&lt;/exit;/&gt;</code></td><td>立即结束剧本</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <h3 class="help__title">快捷键</h3>
+                    <ul class="help-list">
+                      <li><kbd class="kbd">Ctrl</kbd> / <kbd class="kbd">⌘</kbd> + <kbd class="kbd">Enter</kbd><span>运行或停止</span></li>
+                      <li><kbd class="kbd">Tab</kbd><span>插入两个空格</span></li>
+                      <li><kbd class="kbd">1</kbd> – <kbd class="kbd">9</kbd><span>选项出现时快速选择</span></li>
+                      <li><kbd class="kbd">Ctrl</kbd> / <kbd class="kbd">⌘</kbd> + <kbd class="kbd">S</kbd><span>下载当前剧本</span></li>
+                      <li><span class="help-list__plain">点击正文</span><span>跳过打字机动画</span></li>
+                    </ul>
+
+                    <h3 class="help__title">注意</h3>
+                    <p class="help-note">表达式求值在必要时会兜底使用 <code>new Function</code>，因此请只运行你信任的剧本。严格 CSP 的页面里，请只使用字面量、变量和已注入的值。</p>
+                    <p class="help-links">继续阅读：<a href="../docs/syntax.md" target="_blank" rel="noreferrer">语法参考</a> · <a href="../docs/api.md" target="_blank" rel="noreferrer">API 参考</a> · <a href="../examples/README.md" target="_blank" rel="noreferrer">最小示例</a></p>
+                  </div>
+                </section>
+                <section class="inspector__panel" role="tabpanel" id="panel-embed" aria-labelledby="tab-embed" tabindex="0" hidden>
+                  <div class="embed">
+                    <p class="embed__intro">工坊的阅读器就是 demo 里的播放器组件（<code class="code-inline">demo/assets/player.js</code> + <code class="code-inline">player.css</code>），零依赖，可以直接嵌到你自己的页面：</p>
+                    <pre class="code-block embed__code"><code id="embed-snippet">import { createPlayer } from './assets/player.js';
+
+const player = createPlayer(document.querySelector('#player'), {
+  typewriter: true,        // 打字机效果
+  speed: 'normal',         // slow | normal | fast | instant
+  idleHint: '点击「运行」开始阅读。',
+  onState: (state) => {
+    console.log(state.status, state.vars);
+  },
+});
+
+player.load('你好。&lt;/let 名字; input text 名字;/&gt;再见，&lt;/apply 名字;/&gt;。');
+await player.start();</code></pre>
+                    <div class="embed__actions">
+                      <button class="btn btn--soft btn--sm" id="btn-copy-embed" type="button">复制接入代码</button>
+                    </div>
+                    <p class="embed__intro">只需要回调、不需要界面的话，可以直接用解释器：</p>
+                    <pre class="code-block embed__code"><code>import { CattcaInterpreter } from '../../src/index.js';
+
+const interpreter = new CattcaInterpreter({
+  output: (value) => textEl.append(String(value)),
+  log: (value) => console.log('[log]', value),
+  choice: async (options) => options[0],
+  input: async (name) => prompt(name) ?? '',
+});
+
+interpreter.load(source);
+await interpreter.run();</code></pre>
+                    <p class="embed__note">播放器与解释器都只用原生 ES module，不需要打包器。完整 API 见 <a href="../docs/api.md" target="_blank" rel="noreferrer">API 参考</a>。</p>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="statusbar" id="statusbar" data-status="idle">
+        <span class="statusbar__status"><i class="statusbar__dot" aria-hidden="true"></i><span id="status-text">待运行</span></span>
+        <span class="statusbar__item">指针 <b id="status-pointer">0 / 0</b></span>
+        <span class="statusbar__item">章节 <b id="status-chapter">—</b></span>
+        <span class="statusbar__item">变量 <b id="status-vars">0</b></span>
+        <span class="statusbar__item">字数 <b id="status-chars">0</b></span>
+        <span class="statusbar__item">上次耗时 <b id="status-duration">—</b></span>
+        <a class="statusbar__version" id="status-version" href="../README.md">cattca v0.1.0</a>
+      </div>
+    </div>
+
+    <dialog class="modal play-settings" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="modal__head">
+        <h2 class="modal__title" id="settings-title">工坊设置</h2>
+        <button class="btn btn--icon" id="btn-settings-close" type="button" aria-label="关闭设置" title="关闭">✕</button>
+      </div>
+      <div class="modal__body play-settings__body">
+        <div class="play-settings__group">
+          <label class="switch">
+            <input type="checkbox" id="setting-typewriter" checked>
+            <span class="switch__track" aria-hidden="true"></span>
+            <span class="switch__label">打字机效果</span>
+          </label>
+          <p class="field__hint">关闭后文字会一次性出现，适合快速检查剧本。</p>
+        </div>
+        <label class="field">
+          <span class="field__label">默认阅读速度</span>
+          <select class="select" id="setting-speed">
+            <option value="slow">慢</option>
+            <option value="normal">正常</option>
+            <option value="fast">快</option>
+            <option value="instant">立即</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field__label">命令定界符</span>
+          <select class="select" id="setting-delimiters">
+            <option value="slash">斜杠定界符（&lt;/ … /&gt;）</option>
+            <option value="brace">花括号定界符（{{ … }}）</option>
+          </select>
+          <span class="field__hint">切换时会把当前源码里的定界符一并替换；如果正文里出现了同样的字符，也会被替换，请先备份。</span>
+        </label>
+        <p class="play-settings__note">设置会立即生效，并保存在这台浏览器的本地存储里。</p>
+      </div>
+      <div class="modal__foot">
+        <button class="btn btn--primary btn--sm" id="btn-settings-done" type="button">完成</button>
+      </div>
+    </dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--small" href="./index.html"><span class="brand__mark">&lt;/</span><span class="brand__text">Cattca <em>Playground</em></span></a>
+        <p>一个用命令块让文字活起来的互动小说语言。整个 Playground 都是纯静态页面，所有故事在浏览器里运行。</p>
+      </div>
+      <nav class="site-footer__cols" aria-label="页脚导航">
+        <div class="site-footer__col"><h4>Playground</h4><ul><li><a href="./index.html">首页</a></li><li><a href="./examples.html">示例库</a></li><li><a href="./tutorial.html">引导教程</a></li><li><a href="./play.html">剧本工坊</a></li></ul></div>
+        <div class="site-footer__col"><h4>文档</h4><ul><li><a href="../docs/syntax.md">语法参考</a></li><li><a href="../docs/api.md">API 参考</a></li><li><a href="../examples/README.md">最小示例</a></li></ul></div>
+        <div class="site-footer__col"><h4>项目</h4><ul><li><a href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="../README.md">README</a></li><li><a href="../LICENSE">MIT License</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="container site-footer__base">
+      <span>© <span data-year>2026</span> Cattca · MIT License</span>
+      <span>由 <a href="../README.md">cattca v0.1.0</a> 驱动 · 纯静态，无第三方依赖</span>
+    </div>
+  </footer>
+  <script type="module" src="./assets/play.js"></script>
+</body>
+</html>

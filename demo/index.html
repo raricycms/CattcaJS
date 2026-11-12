@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cattca Playground：Cattca 互动小说语言的浏览器工作台。读示例、学语法、写剧本，全部纯静态、零第三方依赖。">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Cattca Playground · 让文字，活起来</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <script src="./assets/theme-boot.js"></script>
+  <link rel="stylesheet" href="./assets/base.css">
+  <link rel="stylesheet" href="./assets/player.css">
+  <link rel="stylesheet" href="./assets/home.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav__inner container">
+      <a class="brand" href="./index.html" aria-label="Cattca Playground 首页">
+        <span class="brand__mark">&lt;/</span>
+        <span class="brand__text">Cattca <em>Playground</em></span>
+      </a>
+      <nav class="site-nav__links" aria-label="主导航">
+        <a href="./index.html">首页</a>
+        <a href="./examples.html">示例</a>
+        <a href="./tutorial.html">教程</a>
+        <a href="./play.html">工坊</a>
+      </nav>
+      <div class="site-nav__actions">
+        <a class="site-nav__gh" href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer" aria-label="GitHub 仓库">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero：标题 / CTA / 可试玩的迷你故事窗口 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow">CATTCA PLAYGROUND</span>
+          <h1 id="hero-title">让文字，<em>活</em>起来。</h1>
+          <p class="lead">
+            Cattca 是一种用来写互动小说的文本标记语言：正文照常写，在需要的地方插一行
+            <code class="code-inline">&lt;/ ... /&gt;</code> 命令块，读者就能做选择、走进不同的分支、抵达不同的结局。
+            这是它的 JavaScript 解释器——在浏览器里打开，就能读、能玩、能写。
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary btn--lg" href="./tutorial.html">开始教程</a>
+            <a class="btn btn--ghost btn--lg" href="./examples.html">逛逛示例</a>
+          </div>
+          <p class="hero__meta muted">
+            <span data-story-count>7</span> 个示例剧本 · 8 章引导教程 · 0 第三方依赖
+          </p>
+        </div>
+
+        <div class="hero__stage">
+          <div class="story-window">
+            <div class="story-window__bar">
+              <span class="story-window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="story-window__title">风铃与小店</span>
+              <span class="story-window__badge">hello.cattca</span>
+            </div>
+            <div class="story-window__body">
+              <div id="hero-player" class="hero__player"></div>
+            </div>
+            <div class="story-window__foot">
+              <button class="btn btn--primary btn--sm" id="hero-play" type="button">▶ 试玩这段</button>
+              <a class="btn btn--ghost btn--sm" href="./play.html?story=hello">在工坊里打开 →</a>
+              <span class="story-window__stat faint">1 分钟 · 2 个结局</span>
+            </div>
+          </div>
+          <p class="hero__caption faint">不自动播放：点「试玩这段」，它就开始了。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 特性 -->
+    <section class="section section--muted features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">WHY CATTCA</span>
+            <h2 id="features-title">为什么是 Cattca</h2>
+            <p class="lead">把「写作」和「程序」放在同一页纸上——不需要游戏引擎，也不需要打包工具。</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="card feature-card tone-amber reveal">
+            <span class="feature-card__key" aria-hidden="true">01</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.12 2.12 0 0 0-3-3L5 17v3Z"/><path d="m14.5 6.5 3 3"/></svg>
+            </span>
+            <h3>像写作一样编程</h3>
+            <p>没有编辑器、没有语法高亮也能写。正文就是正文，命令块只占一行——故事写到哪，逻辑就长在哪。</p>
+          </article>
+          <article class="card feature-card tone-sage reveal" style="--reveal-delay: 60ms">
+            <span class="feature-card__key" aria-hidden="true">02</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8.5v7a2 2 0 0 1-1 1.74l-7 4.05a2 2 0 0 1-2 0l-7-4.05A2 2 0 0 1 3 15.5v-7a2 2 0 0 1 1-1.74l7-4.05a2 2 0 0 1 2 0l7 4.05A2 2 0 0 1 21 8.5Z"/><path d="m3.3 7.5 8.7 5 8.7-5M12 22.5v-10"/></svg>
+            </span>
+            <h3>零运行时依赖</h3>
+            <p>整个解释器就是几个纯 JavaScript 模块，浏览器与 Node.js 通用。断网也能跑，打包体积几乎可以忽略。</p>
+          </article>
+          <article class="card feature-card tone-sky reveal" style="--reveal-delay: 120ms">
+            <span class="feature-card__key" aria-hidden="true">03</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+            </span>
+            <h3>回调式 API</h3>
+            <p><code class="code-inline">output</code> / <code class="code-inline">input</code> / <code class="code-inline">choice</code> 全部可以自定义，渲染成聊天气泡、命令行或游戏 UI 都随你。</p>
+          </article>
+          <article class="card feature-card tone-gold reveal" style="--reveal-delay: 180ms">
+            <span class="feature-card__key" aria-hidden="true">04</span>
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16.5l9 5 9-5"/></svg>
+            </span>
+            <h3>双格式发布</h3>
+            <p>同时提供 ESM 与 CommonJS，附带完整的 TypeScript 类型声明。<code class="code-inline">import</code> 还是 <code class="code-inline">require</code> 都能接。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 三步上手 -->
+    <section class="section steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h2 id="steps-title">三步上手</h2>
+            <p class="lead">不用安装任何东西。左边三步，右边就是做完之后你会得到的东西。</p>
+          </div>
+        </div>
+        <div class="steps__grid">
+          <ol class="step-list reveal">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <div>
+                <h3>写文本</h3>
+                <p>像平时写小说一样，把段落直接打出来。这些文字会原样出现在读者眼前。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div>
+                <h3>加命令块</h3>
+                <p>用 <code class="code-inline">&lt;/ ... /&gt;</code> 插入变量、条件和跳转，用分号分隔多条命令。</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div>
+                <h3>点运行</h3>
+                <p>打开工坊，按下运行。改一行、跑一遍，故事立刻长出新分支。</p>
+              </div>
+            </li>
+          </ol>
+          <div class="steps__code reveal">
+            <div class="code-panel">
+              <div class="code-panel__bar">
+                <span>sleep.cattca · 节选</span>
+                <button class="btn btn--ghost btn--sm" id="copy-sleep" type="button">复制</button>
+              </div>
+              <pre class="code-block"><code id="sleep-code">早上六点整，闹钟响了。
+你叫莱莉菥，此刻只想再睡五分钟。
+&lt;/let 赖床次数 = 0; label 故事开始;/&gt;</code></pre>
+            </div>
+            <div class="steps__code-foot">
+              <a class="btn btn--soft" href="./play.html?story=sleep">在工坊里打开 →</a>
+              <span class="muted">读完整个「再睡五分钟」大概要 2 分钟。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 精选示例 -->
+    <section class="section section--muted featured" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head__text">
+            <span class="eyebrow">FEATURED STORIES</span>
+            <h2 id="featured-title">精选示例</h2>
+            <p class="lead">三个风格完全不同的故事，每一种都展示了 Cattca 的一部分能力。</p>
+          </div>
+          <a class="link-arrow" href="./examples.html">查看全部示例
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="story-grid" id="featured-grid">
+          <!-- JS 渲染 featuredStories() -->
+        </div>
+        <noscript><p class="noscript-note">这条页面用 JavaScript 渲染示例卡片和播放器，请启用 JavaScript 后再试。</p></noscript>
+      </div>
+    </section>
+
+    <!-- 5. 教程预告 -->
+    <section class="section tutorial-teaser" aria-labelledby="tutorial-title">
+      <div class="container tutorial-teaser__inner">
+        <div class="tutorial-teaser__copy reveal">
+          <span class="eyebrow">TUTORIAL</span>
+          <h2 id="tutorial-title">8 章，从零到能写</h2>
+          <p class="lead">每章一个知识点，配一段可以直接运行的代码和一道小练习。跟着点就行，不需要任何编程基础。</p>
+          <a class="btn btn--primary" href="./tutorial.html">开始 8 章教程</a>
+        </div>
+        <ol class="chapter-list reveal">
+          <li><span class="chapter-list__num" aria-hidden="true">01</span>从一个 <code class="code-inline">apply</code> 开始</li>
+          <li><span class="chapter-list__num" aria-hidden="true">02</span>文本与命令块</li>
+          <li><span class="chapter-list__num" aria-hidden="true">03</span>变量 <code class="code-inline">let</code> 与 <code class="code-inline">set</code></li>
+          <li><span class="chapter-list__num" aria-hidden="true">04</span>条件 <code class="code-inline">if</code></li>
+          <li><span class="chapter-list__num" aria-hidden="true">05</span>跳转 <code class="code-inline">label</code> 与 <code class="code-inline">goto</code></li>
+          <li><span class="chapter-list__num" aria-hidden="true">06</span>选择 <code class="code-inline">input case</code></li>
+          <li><span class="chapter-list__num" aria-hidden="true">07</span>文本输入 <code class="code-inline">input text</code></li>
+          <li><span class="chapter-list__num" aria-hidden="true">08</span>综合练习</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. 开发者 -->
+    <section class="section section--muted dev" aria-labelledby="dev-title">
+      <div class="container dev__inner">
+        <div class="dev__intro reveal">
+          <span class="eyebrow">FOR DEVELOPERS</span>
+          <h2 id="dev-title">把它接进你自己的页面</h2>
+          <p class="lead">解释器就是一个普通的 ES module。给它几个回调，输出、输入、选择交给你的 UI —— 想渲染成聊天气泡、终端还是 3D 场景都可以。</p>
+          <ul class="dev__links">
+            <li><a href="../docs/api.md">API 参考</a></li>
+            <li><a href="../docs/syntax.md">语法参考</a></li>
+            <li><a href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="dev__code reveal">
+          <div class="code-panel">
+            <div class="code-panel__bar">
+              <span>your-page.js</span>
+              <button class="btn btn--ghost btn--sm" id="copy-dev" type="button">复制代码</button>
+            </div>
+            <pre class="code-block"><code id="dev-code">import { CattcaInterpreter } from 'cattca';
+
+const game = new CattcaInterpreter({
+  // 正文输出：换成你自己的 DOM 操作
+  output: (value) => screen.append(String(value)),
+  // input text：返回读者的输入
+  input: async (name) => prompt(name) ?? '',
+  // input case：返回选中的选项
+  choice: async (options) => showButtons(options),
+});
+
+game.load('你站在一扇门前。&lt;/apply "门开了。"/&gt;');
+await game.run();</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 底部 CTA -->
+    <section class="section cta-final" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-final__card reveal">
+          <span class="eyebrow">START WRITING</span>
+          <h2 id="cta-title">打开工坊，写你自己的故事</h2>
+          <p class="lead">不用注册，没有后端。编辑器就在浏览器里，草稿和设置会自己留在本地。</p>
+          <a class="btn btn--primary btn--lg" href="./play.html">打开工坊 →</a>
+          <p class="cta-final__hint faint">纯静态 · 无第三方依赖 · 草稿自动保存</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand brand--small" href="./index.html">
+          <span class="brand__mark">&lt;/</span>
+          <span class="brand__text">Cattca <em>Playground</em></span>
+        </a>
+        <p>一个用命令块让文字活起来的互动小说语言。整个 Playground 都是纯静态页面，所有故事在浏览器里运行。</p>
+      </div>
+      <nav class="site-footer__cols" aria-label="页脚导航">
+        <div class="site-footer__col"><h4>Playground</h4><ul><li><a href="./index.html">首页</a></li><li><a href="./examples.html">示例库</a></li><li><a href="./tutorial.html">引导教程</a></li><li><a href="./play.html">剧本工坊</a></li></ul></div>
+        <div class="site-footer__col"><h4>文档</h4><ul><li><a href="../docs/syntax.md">语法参考</a></li><li><a href="../docs/api.md">API 参考</a></li><li><a href="../examples/README.md">最小示例</a></li></ul></div>
+        <div class="site-footer__col"><h4>项目</h4><ul><li><a href="https://github.com/raricycms/cattcajs" target="_blank" rel="noreferrer">GitHub</a></li><li><a href="../README.md">README</a></li><li><a href="../LICENSE">MIT License</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="container site-footer__base">
+      <span>© <span data-year>2026</span> Cattca · MIT License</span>
+      <span>由 <a href="../README.md">cattca v0.1.0</a> 驱动 · 纯静态，无第三方依赖</span>
+    </div>
+  </footer>
+  <script type="module" src="./assets/home.js"></script>
+</body>
+</html>

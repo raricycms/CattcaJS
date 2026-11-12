@@ -148,6 +148,14 @@
   margin: 0;
 }
 
+/*
+ * 很多组件用 `display: flex/grid` 布局，会覆盖浏览器默认的 [hidden] { display: none }。
+ * 统一加一条兜底，保证 hidden 属性在任何组件里都生效（播放器的章节/结尾卡片依赖它）。
+ */
+[hidden] {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -890,6 +898,8 @@ pre {
 .modal {
   width: min(100% - 2rem, 560px);
   max-height: min(86vh, 760px);
+  /* reset 里的 `* { margin: 0 }` 会清掉 dialog 默认的居中 margin，这里补回来 */
+  margin: auto;
   padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--r-lg);

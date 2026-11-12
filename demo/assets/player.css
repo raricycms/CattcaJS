@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Cattca Playground · player.css
+   播放器组件样式（配合 player.js 使用）。只依赖 base.css 里的设计令牌，
+   因此可以单独嵌入任何页面。
+   ========================================================================== */
+
+.ct-player {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+/* 头部：章节 + 运行状态 */
+.ct-player__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  color: var(--muted);
+  min-height: 2.6rem;
+}
+.ct-player__chapter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ct-player__chapter::before {
+  content: '§';
+  color: var(--accent);
+  font-family: var(--font-read);
+}
+.ct-player__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ct-player__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--faint);
+  transition: background var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+.ct-player[data-status='running'] .ct-player__dot {
+  background: var(--sage);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage) 18%, transparent);
+  animation: ct-pulse 1.6s ease-in-out infinite;
+}
+.ct-player[data-status='choice'] .ct-player__dot,
+.ct-player[data-status='input'] .ct-player__dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  animation: ct-pulse 1.2s ease-in-out infinite;
+}
+.ct-player[data-status='ended'] .ct-player__dot {
+  background: var(--gold);
+}
+.ct-player[data-status='error'] .ct-player__dot {
+  background: var(--rose);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rose) 18%, transparent);
+}
+@keyframes ct-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* 正文区 */
+.ct-player__stage {
+  position: relative;
+  flex: 1;
+  min-height: 20rem;
+  overflow-y: auto;
+  padding: clamp(1.1rem, 2.4vw, 2rem) clamp(1.1rem, 3vw, 2.4rem) 1.6rem;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.ct-player__stage::-webkit-scrollbar {
+  width: 8px;
+}
+.ct-player__stage::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: var(--line-strong);
+}
+.ct-player__stage::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ct-player__text {
+  font-family: var(--font-read);
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  line-height: 1.95;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.ct-player[data-typing='true'] .ct-player__text::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 0.1em;
+  color: var(--accent);
+  animation: ct-caret 0.9s steps(2, start) infinite;
+}
+@keyframes ct-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.ct-player__idle {
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.ct-player__idle::before {
+  content: '❧';
+  margin-right: 0.4rem;
+  color: var(--accent);
+}
+
+/* 选项 */
+.ct-player__choice {
+  margin-top: 1.4rem;
+}
+.ct-choice {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 34rem;
+}
+.ct-choice__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.98rem;
+  text-align: left;
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  animation: ct-choice-in 0.32s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+.ct-choice__btn:nth-child(1) {
+  --i: 0;
+}
+.ct-choice__btn:nth-child(2) {
+  --i: 1;
+}
+.ct-choice__btn:nth-child(3) {
+  --i: 2;
+}
+.ct-choice__btn:nth-child(4) {
+  --i: 3;
+}
+.ct-choice__btn:nth-child(5) {
+  --i: 4;
+}
+.ct-choice__btn:nth-child(6) {
+  --i: 5;
+}
+.ct-choice__btn:nth-child(7) {
+  --i: 6;
+}
+.ct-choice__btn:nth-child(8) {
+  --i: 7;
+}
+.ct-choice__btn:nth-child(9) {
+  --i: 8;
+}
+.ct-choice__btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  transform: translateX(3px);
+}
+.ct-choice__btn:active {
+  transform: translateX(1px) scale(0.995);
+}
+@keyframes ct-choice-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ct-choice__key {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.ct-choice__text {
+  min-width: 0;
+}
+.ct-choice__hint {
+  margin-top: 0.2rem;
+  color: var(--faint);
+  font-size: 0.76rem;
+}
+
+/* 文本输入 */
+.ct-player__input {
+  margin-top: 1.4rem;
+  max-width: 30rem;
+}
+.ct-player__input-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.ct-player__input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.ct-player__input-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0.62rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: 0.95rem;
+  transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.ct-player__input-field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--ring);
+}
+
+/* 出错 / 死循环提示 */
+.ct-player__notice {
+  margin-top: 1.4rem;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--rose) 40%, var(--line));
+  border-left-width: 3px;
+  border-radius: var(--r-sm);
+  background: var(--rose-soft);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  animation: ct-choice-in 0.32s var(--ease);
+}
+.ct-player__notice-title {
+  margin-bottom: 0.25rem;
+  color: var(--rose);
+  font-weight: 650;
+}
+.ct-player__notice-message {
+  word-break: break-word;
+}
+.ct-player__notice-where {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.ct-player__notice-where code {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+.ct-player__notice-hint {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* 结尾 */
+.ct-player__end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  animation: ct-choice-in 0.4s var(--ease);
+}
+.ct-player__end-rule {
+  width: 3rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+.ct-player__end-title {
+  color: var(--muted);
+  font-family: var(--font-read);
+  font-size: 0.95rem;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+}
+
+/* 底部工具栏 */
+.ct-player__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.65rem 1.1rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.ct-player__hint {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 0.74rem;
+}
+
+/* 紧凑模式：用于教程 / 示例预览 */
+.ct-player--compact {
+  border-radius: var(--r-md);
+  box-shadow: none;
+}
+.ct-player--compact .ct-player__head,
+.ct-player--compact .ct-player__foot {
+  display: none;
+}
+.ct-player--compact .ct-player__stage {
+  min-height: 9rem;
+  max-height: 24rem;
+  padding: 1rem 1.15rem 1.2rem;
+}
+.ct-player--compact .ct-player__text {
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+.ct-player--compact .ct-choice {
+  gap: 0.45rem;
+}
+.ct-player--compact .ct-choice__btn {
+  padding: 0.58rem 0.8rem;
+  font-size: 0.9rem;
+}
+.ct-player--compact .ct-choice__hint {
+  display: none;
+}
+.ct-player--compact .ct-player__notice,
+.ct-player--compact .ct-player__input {
+  margin-top: 1rem;
+}
+.ct-player--compact .ct-player__end {
+  margin-top: 1.5rem;
+}
+
+/* 窄屏 */
+@media (max-width: 520px) {
+  .ct-player__stage {
+    min-height: 16rem;
+    padding: 1rem 1rem 1.2rem;
+  }
+  .ct-player__foot {
+    padding: 0.55rem 0.8rem;
+  }
+  .ct-player__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-player__stage {
+    scroll-behavior: auto;
+  }
+  .ct-player__dot,
+  .ct-player[data-typing='true'] .ct-player__text::after {
+    animation: none;
+  }
+  .ct-choice__btn,
+  .ct-player__notice,
+  .ct-player__end {
+    animation: none;
+  }
+}

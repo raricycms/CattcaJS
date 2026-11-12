@@ -41,6 +41,7 @@
   },
   "files": [
     "bin",
+    "demo",
     "dist",
     "docs",
     "examples",
@@ -58,6 +59,7 @@
     "test:watch": "node --test --watch",
     "test:coverage": "node --test --experimental-test-coverage",
     "demo": "node examples/node.mjs",
+    "demo:web": "node scripts/serve.mjs",
     "verify": "npm run build && npm run typecheck && npm test && npm pack --dry-run",
     "prepack": "npm run build"
   },
